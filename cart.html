@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Keranjang | NADÉRA</title>
+
+    <!-- Google Fonts -->
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Fraunces:wght@600;700&display=swap"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="cart">
+
+    <!-- Header -->
+    <header>
+        <div class="bar">
+
+            <a href="index.html" class="logo">
+                NADÉRA
+            </a>
+
+            <!-- Navigation -->
+            <nav aria-label="Menu utama">
+
+                <a href="index.html">
+                    Katalog
+                </a>
+
+                <a href="cart.html" class="on">
+                    Keranjang
+                    <span class="badge">0</span>
+                </a>
+
+                <a href="checkout.html">
+                    Pesan
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <h2 style="margin-bottom: 1rem;">
+            Keranjang belanja
+        </h2>
+
+        <div id="area">
+
+            <!-- Shopping Cart Table -->
+            <div style="overflow-x: auto;">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Produk</th>
+                            <th class="hide-s">Harga</th>
+                            <th>Jumlah</th>
+                            <th>Subtotal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="isi">
+                        <!-- Data keranjang ditampilkan melalui JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Cart Notification -->
+            <p
+                id="catatan"
+                class="catatan"
+                role="status"
+            ></p>
+
+            <!-- Total and Actions -->
+            <div class="total">
+
+                <span>
+                    Total belanja:
+                    <strong id="total">Rp 0</strong>
+                </span>
+
+                <span class="aksi">
+
+                    <button
+                        class="btn"
+                        id="update"
+                        disabled
+                    >
+                        Update keranjang
+                    </button>
+
+                    <a
+                        class="btn"
+                        id="lanjut"
+                        href="checkout.html"
+                    >
+                        Lanjut pesan
+                    </a>
+
+                </span>
+
+            </div>
+
+            <!-- Saved Products -->
+            <section
+                id="saved-box"
+                style="display: none; margin-top: 2rem;"
+            >
+
+                <h3 style="margin-bottom: .6rem;">
+                    Disimpan untuk nanti
+                </h3>
+
+                <div style="overflow-x: auto;">
+
+                    <table>
+
+                        <tbody id="isi-s">
+                            <!-- Produk yang disimpan ditampilkan melalui JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        NADÉRA · Proyek Digital Store &amp; Order Management
+        · Nadilla Fratiwi (241091700066)
+    </footer>
+
+    <!-- Toast Notification -->
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Katalog | NADÉRA</title>
+
+    <!-- Google Fonts -->
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Fraunces:wght@600;700&display=swap"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="katalog">
+
+    <!-- Header -->
+    <header>
+        <div class="bar">
+
+            <a href="index.html" class="logo">
+                NADÉRA
+            </a>
+
+            <nav aria-label="Menu utama">
+                <a href="index.html" class="on">
+                    Katalog
+                </a>
+
+                <a href="cart.html">
+                    Keranjang
+                    <span class="badge">0</span>
+                </a>
+
+                <a href="checkout.html">
+                    Pesan
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>
+                Tas yang siap menemani harimu.
+            </h1>
+
+            <p>
+                Pilih tote, ransel, selempang, atau clutch.
+                Klik tas untuk melihat warna dan detailnya.
+            </p>
+        </section>
+
+        <!-- Search and Sorting -->
+        <div class="tools">
+
+            <input
+                type="search"
+                id="cari"
+                placeholder="Cari nama tas"
+                aria-label="Cari tas"
+            >
+
+            <select id="urut" aria-label="Urutkan produk">
+                <option value="">Urutan awal</option>
+                <option value="murah">Harga terendah</option>
+                <option value="mahal">Harga tertinggi</option>
+            </select>
+
+        </div>
+
+        <!-- Product Categories -->
+        <div
+            class="cats"
+            id="kategori"
+        ></div>
+
+        <!-- Product Catalog -->
+        <div
+            class="grid"
+            id="produk"
+        ></div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        NADÉRA · Proyek Digital Store &amp; Order Management
+        · Nadilla Fratiwi (241091700066)
+    </footer>
+
+    <!-- Notification -->
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

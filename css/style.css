@@ -1,0 +1,675 @@
+
+/* 1. ROOT VARIABLES*/
+
+:root {
+    --ink: #3d3236;
+    --bg: #fbf6f3;
+    --paper: #ffffff;
+
+    --blush: #f6dfe0;
+    --rose: #b95f73;
+    --rose-d: #9f4d61;
+
+    --sand: #f4ece8;
+    --line: #ead9d6;
+    --mute: #7d6e72;
+
+    --err: #b3261e;
+}
+
+
+/* 2. RESET & GLOBAL STYLE */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: "DM Sans", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+.logo {
+    font-family: "Fraunces", Georgia, serif;
+    line-height: 1.15;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid #e3a7b3;
+    outline-offset: 2px;
+}
+
+
+/* 3. HEADER & NAVIGATION */
+
+header {
+    background: var(--blush);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid var(--line);
+}
+
+.bar {
+    max-width: 1080px;
+    margin: auto;
+    padding: .9rem 1.2rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.5rem;
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--rose-d);
+}
+
+nav {
+    display: flex;
+    gap: 1.2rem;
+}
+
+nav a {
+    text-decoration: none;
+    padding: .2rem 0;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a.on {
+    border-color: var(--rose);
+}
+
+.badge {
+    background: var(--rose);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0 .5rem;
+    font-size: .8rem;
+    margin-left: .3rem;
+}
+
+
+/*    4. MAIN CONTENT */
+
+main {
+    max-width: 1080px;
+    margin: auto;
+    padding: 1.5rem 1.2rem 3rem;
+}
+
+
+/* 5. HERO SECTION */
+
+.hero {
+    background: var(--blush);
+    border-radius: 10px;
+    padding: 2.5rem 1.8rem;
+    margin-bottom: 1.8rem;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    max-width: 15ch;
+    color: var(--rose-d);
+}
+
+.hero p {
+    margin-top: .8rem;
+    max-width: 46ch;
+}
+
+
+/* 6. SEARCH & FILTER */
+
+.tools {
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    padding: .6rem .7rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+    width: 100%;
+    color: var(--ink);
+}
+
+.tools input {
+    flex: 1 1 220px;
+    width: auto;
+}
+
+.tools select {
+    width: auto;
+}
+
+
+/* 7. PRODUCT CATEGORIES */
+
+.cats {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+}
+
+.chip {
+    font: inherit;
+    border: 1px solid var(--rose);
+    background: transparent;
+    color: var(--rose-d);
+    padding: .35rem .9rem;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.chip.on {
+    background: var(--rose);
+    color: #fff;
+}
+
+
+/*  8. PRODUCT CATALOG */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(230px, 1fr)
+    );
+    gap: 1.2rem;
+}
+
+.card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    text-decoration: none;
+}
+
+.thumb {
+    background: var(--sand);
+    padding: 1rem;
+}
+
+.thumb svg {
+    width: 100%;
+    height: 170px;
+    display: block;
+}
+
+.thumb img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    display: block;
+}
+
+.info {
+    padding: 1rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    flex: 1;
+}
+
+.info small {
+    color: var(--mute);
+}
+
+.price {
+    font-weight: 700;
+    color: var(--rose-d);
+    font-size: 1.1rem;
+}
+
+.empty {
+    padding: 2rem;
+    text-align: center;
+    color: var(--mute);
+    grid-column: 1 / -1;
+}
+
+
+/* 9. BUTTONS */
+
+.btn {
+    font: inherit;
+    background: var(--rose);
+    color: #fff;
+
+    border: 0;
+    border-radius: 6px;
+    padding: .7rem 1.2rem;
+
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+
+    display: inline-block;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: var(--rose-d);
+}
+
+.btn.ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-weight: 400;
+    padding: .4rem .8rem;
+}
+
+.btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+
+/* 10. PRODUCT DETAIL */
+
+.crumb {
+    font-size: .9rem;
+    color: var(--mute);
+    margin-bottom: 1rem;
+}
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.big {
+    background: var(--sand);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.big svg {
+    width: 100%;
+    height: 380px;
+    display: block;
+}
+
+.big img {
+    width: 100%;
+    height: 380px;
+    object-fit: contain;
+    display: block;
+}
+
+.thumbs {
+    display: flex;
+    gap: .6rem;
+    margin-top: .7rem;
+}
+
+.thumbs button {
+    width: 76px;
+    height: 76px;
+    padding: 6px;
+
+    background: var(--sand);
+    border: 2px solid transparent;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.thumbs button.on {
+    border-color: var(--rose);
+}
+
+.thumbs svg,
+.thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.detail h1 {
+    font-size: 1.8rem;
+    margin-bottom: .4rem;
+}
+
+.detail .price {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: .8rem;
+}
+
+
+/* 11. PRODUCT OPTIONS */
+
+.sec {
+    border-top: 1px solid var(--line);
+    padding: .9rem 0;
+}
+
+.sec b {
+    display: block;
+    margin-bottom: .4rem;
+    font-size: .9rem;
+}
+
+.opt {
+    font: inherit;
+    background: var(--paper);
+
+    border: 1px solid var(--line);
+    border-radius: 6px;
+
+    padding: .4rem .9rem;
+    cursor: pointer;
+    margin-right: .4rem;
+}
+
+.opt.on {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 1px var(--rose);
+}
+
+
+/* 12. QUANTITY & BUY SECTION */
+
+.buy {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.qty {
+    display: inline-flex;
+    align-items: center;
+}
+
+.qty button {
+    width: 2.4rem;
+    height: 2.6rem;
+
+    border: 1px solid var(--line);
+    background: var(--sand);
+
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.qty span {
+    width: 2.8rem;
+    height: 2.6rem;
+
+    display: grid;
+    place-items: center;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+
+    background: #fff;
+}
+
+
+/* 13. SHOPPING CART TABLE */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border-radius: 10px;
+}
+
+th,
+td {
+    padding: .8rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.mini {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+}
+
+.mini div {
+    width: 64px;
+    height: 64px;
+
+    background: var(--sand);
+    border-radius: 8px;
+    padding: 4px;
+    flex: none;
+}
+
+.mini svg,
+.mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* 14. TOTAL & CART ACTIONS */
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.total strong {
+    font-size: 1.4rem;
+}
+
+.aksi {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
+.catatan {
+    color: var(--rose-d);
+    min-height: 1.4rem;
+    margin-top: .8rem;
+    font-size: .9rem;
+}
+
+
+/* 15. CHECKOUT & ORDER SUMMARY */
+
+.two {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.2rem;
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+.field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .25rem;
+}
+
+.error {
+    color: var(--err);
+    font-size: .85rem;
+    min-height: 1.1rem;
+    display: block;
+}
+
+.bad {
+    border-color: var(--err) !important;
+}
+
+.ok {
+    background: #fdeef0;
+    border: 1px solid var(--rose);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+
+/*  16. QRIS PAYMENT*/
+
+#qris {
+    display: none;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+#qris img {
+    width: 100%;
+    max-width: 320px;
+
+    border-radius: 10px;
+    border: 1px solid var(--line);
+}
+
+
+/*  
+   17. ORDER HISTORY & SUMMARY
+  */
+
+.line {
+    padding: .9rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.lrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: .6rem 0;
+}
+
+.sumtot {
+    display: flex;
+    justify-content: space-between;
+    margin: .9rem 0 .2rem;
+}
+
+
+/*  18. NOTIFICATION*/
+
+.toast {
+    position: fixed;
+    bottom: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: var(--ink);
+    color: #fff;
+
+    padding: .7rem 1.2rem;
+    border-radius: 6px;
+
+    display: none;
+    z-index: 9;
+}
+
+
+/*  19. FOOTER*/
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+
+    color: var(--mute);
+    border-top: 1px solid var(--line);
+
+    font-size: .9rem;
+}
+
+
+/*  20. RESPONSIVE DESIGN*/
+
+@media (max-width: 720px) {
+
+    .two,
+    .detail {
+        grid-template-columns: 1fr;
+    }
+
+    .big svg,
+    .big img {
+        height: 280px;
+    }
+
+    .hide-s {
+        display: none;
+    }
+
+    .total {
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: .8rem;
+        flex-wrap: wrap;
+    }
+}
+
+
+/*  21. HOVER ANIMATION*/
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .card {
+        transition: transform .15s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+    }
+
+}
